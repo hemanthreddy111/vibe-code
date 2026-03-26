@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-mono: 'VT323', monospace;
+  --animate-glitch: glitch 0.2s linear infinite;
+  --animate-tear: tear 4s infinite;
+  --animate-noise: noise 0.2s infinite;
+
+  @keyframes glitch {
+    0% { transform: translate(0) }
+    20% { transform: translate(-4px, 4px) }
+    40% { transform: translate(-4px, -4px) }
+    60% { transform: translate(4px, 4px) }
+    80% { transform: translate(4px, -4px) }
+    100% { transform: translate(0) }
+  }
+  @keyframes tear {
+    0%, 95% { transform: skewX(0); }
+    96% { transform: skewX(15deg); }
+    97% { transform: skewX(-15deg); }
+    98% { transform: skewX(10deg); }
+    99% { transform: skewX(-10deg); }
+    100% { transform: skewX(0); }
+  }
+  @keyframes noise {
+    0% { background-position: 0 0; }
+    100% { background-position: 100% 100%; }
+  }
+}
+
+body {
+  background-color: #000;
+  color: #0ff;
+  font-family: 'VT323', monospace;
+  text-transform: uppercase;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* CRT Scanlines */
+.scanlines {
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    rgba(255,255,255,0) 50%,
+    rgba(0,0,0,0.3) 50%,
+    rgba(0,0,0,0.3)
+  );
+  background-size: 100% 4px;
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.glitch-text {
+  position: relative;
+  display: inline-block;
+}
+.glitch-text::before, .glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+.glitch-text::before {
+  left: 4px;
+  text-shadow: -2px 0 #f0f;
+  clip: rect(24px, 550px, 90px, 0);
+  animation: glitch-anim-2 3s infinite linear alternate-reverse;
+}
+.glitch-text::after {
+  left: -4px;
+  text-shadow: -2px 0 #0ff;
+  clip: rect(85px, 550px, 140px, 0);
+  animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+  0% { clip: rect(15px, 9999px, 71px, 0); }
+  20% { clip: rect(45px, 9999px, 11px, 0); }
+  40% { clip: rect(85px, 9999px, 91px, 0); }
+  60% { clip: rect(25px, 9999px, 51px, 0); }
+  80% { clip: rect(5px, 9999px, 31px, 0); }
+  100% { clip: rect(65px, 9999px, 81px, 0); }
+}
+@keyframes glitch-anim-2 {
+  0% { clip: rect(65px, 9999px, 100px, 0); }
+  20% { clip: rect(15px, 9999px, 50px, 0); }
+  40% { clip: rect(55px, 9999px, 20px, 0); }
+  60% { clip: rect(85px, 9999px, 40px, 0); }
+  80% { clip: rect(35px, 9999px, 70px, 0); }
+  100% { clip: rect(5px, 9999px, 90px, 0); }
+}
